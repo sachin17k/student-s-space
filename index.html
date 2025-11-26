@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Space</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Chart.js for Study & Mood charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0054d1" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar / Nav -->
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar-title" id="user-space-title">Your Space</div>
+        <div class="sidebar-subtitle">Your personal student HUD</div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-btn active" data-page="home">
+          <span class="icon">🏠</span> Home
+        </button>
+        <button class="nav-btn" data-page="diary">
+          <span class="icon">📔</span> Diary
+        </button>
+        <button class="nav-btn" data-page="study">
+          <span class="icon">⏱️</span> Study Log
+        </button>
+        <button class="nav-btn" data-page="ideas">
+          <span class="icon">💡</span> Ideas
+        </button>
+        <button class="nav-btn" data-page="secret">
+          <span class="icon">🔒</span> Secret Notes
+        </button>
+        <button class="nav-btn" data-page="messy">
+          <span class="icon">🌀</span> Messy Room
+        </button>
+        <button class="nav-btn" data-page="mood">
+          <span class="icon">📊</span> Mood
+        </button>
+      </div>
+      <div class="sidebar-footer">
+        All data is stored locally on this device.
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+
+      <!-- HOME -->
+      <section id="page-home" class="page active">
+        <div class="home-overlay"></div>
+
+        <div class="home-hero">
+          <div class="home-title" id="home-title">Your Space</div>
+          <div class="home-sub">
+            A personal dashboard for student life — diary, study log, ideas, secret notes,
+            messy thoughts, and mood tracking. Offline, local, and yours.
+          </div>
+        </div>
+
+        <div class="home-grid">
+          <div class="home-tile" data-goto="diary">
+            <div class="home-tile-title">📔 Diary</div>
+            <div class="home-tile-desc">Log your days, thoughts, and moments with timestamps.</div>
+          </div>
+          <div class="home-tile" data-goto="study">
+            <div class="home-tile-title">⏱️ Study Log</div>
+            <div class="home-tile-desc">Track your daily study time with a timer and 7-day chart.</div>
+          </div>
+          <div class="home-tile" data-goto="ideas">
+            <div class="home-tile-title">💡 Ideas</div>
+            <div class="home-tile-desc">Store app, website, startup and AURA AI ideas.</div>
+          </div>
+          <div class="home-tile" data-goto="secret">
+            <div class="home-tile-title">🔒 Secret Notes</div>
+            <div class="home-tile-desc">Feelings, doubts, plans — locked behind a password.</div>
+          </div>
+          <div class="home-tile" data-goto="messy">
+            <div class="home-tile-title">🌀 Messy Room</div>
+            <div class="home-tile-desc">A raw scratchpad for unfiltered thoughts.</div>
+          </div>
+          <div class="home-tile" data-goto="mood">
+            <div class="home-tile-title">📊 Mood Tracker</div>
+            <div class="home-tile-desc">Tap your mood each day, see your monthly pattern.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DIARY -->
+      <section id="page-diary" class="page">
+        <div class="page-header">
+          <div class="page-title">Diary</div>
+          <div class="page-subtitle">Write your daily log. Old entries are never deleted.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-inner">
+            <div class="muted">New entry</div>
+            <textarea id="diary-input" class="mt-2" placeholder="What happened today?"></textarea>
+            <div class="flex-between mt-2">
+              <span class="muted" id="diary-info"></span>
+              <button class="btn" id="diary-save-btn">Save Entry</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-inner">
+            <div class="muted">Your entries</div>
+            <div id="diary-list" class="mt-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STUDY LOG -->
+      <section id="page-study" class="page">
+        <div class="page-header">
+          <div class="page-title">Study Log</div>
+          <div class="page-subtitle">Use the timer to track study sessions. See the last 7 days in a bar chart.</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-inner">
+              <div class="muted">Timer</div>
+              <div class="timer-ring" id="timer-ring">
+                <div class="timer-display" id="timer-display">00:00:00</div>
+              </div>
+              <div class="flex-between mt-2">
+                <button class="btn" id="timer-toggle-btn">Start</button>
+                <span class="muted" id="timer-status">Idle</span>
+              </div>
+              <div class="study-log-list mt-2" id="study-log-list"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-inner">
+              <div class="muted">Last 7 days</div>
+              <canvas id="study-chart" height="220"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- IDEAS -->
+      <section id="page-ideas" class="page">
+        <div class="page-header">
+          <div class="page-title">Ideas</div>
+          <div class="page-subtitle">Store website, app, AI, startup and random ideas.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-inner">
+            <div class="muted">Add new idea</div>
+            <input type="text" id="idea-title" class="mt-2" placeholder="Idea title" />
+            <input type="text" id="idea-category" class="mt-2" placeholder="Category (app, AI, startup, AURA, random...)" />
+            <textarea id="idea-desc" class="mt-2" placeholder="Short description"></textarea>
+            <div class="flex-between mt-2">
+              <span class="muted" id="idea-info"></span>
+              <button class="btn" id="idea-save-btn">Save Idea</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-inner">
+            <div class="muted">Your ideas</div>
+            <div id="idea-list" class="mt-2 grid-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECRET NOTES -->
+      <section id="page-secret" class="page">
+        <div class="page-header">
+          <div class="page-title">Secret Notes</div>
+          <div class="page-subtitle">Locked space for private feelings, doubts, and plans.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-inner" id="secret-lock-container">
+            <!-- lock screen / editor rendered by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- MESSY ROOM -->
+      <section id="page-messy" class="page">
+        <div class="page-header">
+          <div class="page-title">Messy Room</div>
+          <div class="page-subtitle">Free space for raw, unfiltered thoughts. Auto-saved.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-inner">
+            <textarea id="messy-text" class="messy-textarea" placeholder="Dump your brain here..."></textarea>
+            <div class="muted mt-2" id="messy-info">Auto-saved locally.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MOOD TRACKER -->
+      <section id="page-mood" class="page">
+        <div class="page-header">
+          <div class="page-title">Mood Tracker</div>
+          <div class="page-subtitle">Tap how you feel today and see your monthly mood pattern.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-inner">
+            <div class="muted">Today</div>
+            <div class="mood-buttons">
+              <button class="mood-btn mood-happy" data-mood="happy">
+                <span class="emoji">😊</span>
+                <span>Happy</span>
+              </button>
+              <button class="mood-btn mood-sad" data-mood="sad">
+                <span class="emoji">😔</span>
+                <span>Sad</span>
+              </button>
+              <button class="mood-btn mood-angry" data-mood="angry">
+                <span class="emoji">😠</span>
+                <span>Angry</span>
+              </button>
+              <button class="mood-btn mood-tired" data-mood="tired">
+                <span class="emoji">🥱</span>
+                <span>Tired</span>
+              </button>
+              <button class="mood-btn mood-calm" data-mood="calm">
+                <span class="emoji">😌</span>
+                <span>Calm</span>
+              </button>
+              <button class="mood-btn mood-excited" data-mood="excited">
+                <span class="emoji">🤩</span>
+                <span>Excited</span>
+              </button>
+            </div>
+            <span class="muted" id="mood-info"></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-inner">
+            <div class="muted">This month</div>
+            <canvas id="mood-chart" height="220"></canvas>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Main App JS -->
+  <script src="app.js"></script>
+  <script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/service-worker.js");
+  }
+</script>
+</body>
+</html>
